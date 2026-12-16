@@ -4,7 +4,7 @@ You may generate different ELFs and ImageIDs on different machines and environme
 
 ## Reproducing the `ANOMAPAY_ERC20_CIRCUIT_ID` committed in `anomapay_erc20_library`
 
-The `ANOMAPAY_ERC20_CIRCUIT_ID` constant in [`anomapay_erc20_library/src/lib.rs`](../anomapay_erc20_library/src/lib.rs) is the `ImageID` of the guest ELF built from this repo at the commit it was last rotated at. To reproduce it, run:
+The `ANOMAPAY_ERC20_CIRCUIT_ID` constant in [`anomapay_erc20_library/src/lib.rs`](../anomapay_erc20_library/src/lib.rs) is the `ImageID` of the guest ELF built from this repo at the commit it was last rotated at, which is the tag `v2.0.0`. To reproduce it, check out `v2.0.0` and run:
 
 ```bash
 cargo risczero build --manifest-path anomapay_erc20_circuit/methods/guest/Cargo.toml
@@ -20,8 +20,15 @@ anomapay_erc20_circuit/methods/guest/target/riscv32im-risc0-zkvm-elf/docker/anom
 
 The same value is also embedded as the committed guest binary at `anomapay_erc20_library/elf/anomapay-erc20-circuit-guest.bin` in this repo.
 
-The current build uses `anoma-rm-risc0` and `anoma-rm-risc0-gadgets`
-version `2.0.0`.
+The committed ELF and `ImageID` are the `2.0.0` build, which used
+`anoma-rm-risc0` and `anoma-rm-risc0-gadgets` version `2.0.0` and RISC Zero
+`3.1.0`.
+
+The `2.1.0` release bumps `anoma-rm-risc0` / `anoma-rm-risc0-gadgets` to `2.1.0`
+and RISC Zero to `3.2.0` (`risc0-zkvm` `3.2.0`, `risc0-build` `3.0.8`). The
+resource logic is unchanged, so the `ImageID` was not rotated (see
+[below](#imageid-drift-after-future-changes)): building at HEAD gives a
+different `ImageID` from the committed one.
 
 For the `2.0.0-rc.5` release, the `anoma-rm-risc0` /
 `anoma-rm-risc0-gadgets` bump to `2.0.0-rc.9` moved RISC Zero to `3.1.0`
@@ -71,5 +78,5 @@ If you need the two values to agree (e.g., before a release that does change cir
 Note: The unstable feature of risc0-zkvm currently causes issues in circuits. This can be temporarily fixed by manually updating the tool. The problem will be fully resolved in the next release of RISC Zero.
 
 ```bash
-cargo install --force --git https://github.com/risc0/risc0 --tag v3.1.0 -Fexperimental cargo-risczero
+cargo install --force --git https://github.com/risc0/risc0 --tag v3.2.0 -Fexperimental cargo-risczero
 ```

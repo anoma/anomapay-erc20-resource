@@ -170,8 +170,17 @@ Our software undergoes regular audits:
 ## Versioning
 
 The workspace crates (`anomapay_erc20_witness`, `anomapay_emergency_migrating_erc20_witness`, `anomapay_erc20_library`, `anomapay_emergency_migrating_erc20_library`) share the
-version in `[workspace.package]` (currently `2.0.0`). The circuit crates are
-versioned independently (currently `2.0.0`).
+version in `[workspace.package]` (currently `2.1.0`). The circuit crates are
+versioned independently (currently `2.1.0`).
+
+`2.1.0` tracks the ARM `2.1.0` release, which moves RISC Zero to `3.2.0`
+(`risc0-zkvm` `3.2.0`, `risc0-build` `3.0.8`). The public API of the workspace
+crates is unchanged and the resource logic is unchanged, so neither guest
+`ImageID` was rotated: the committed ELFs and IDs are still the `2.0.0` builds,
+and a fresh `cargo risczero build` at HEAD gives different `ImageID`s (see
+[the `ImageID` model](#the-guest-elf--imageid-model)). ARM `2.1.0` no longer
+accepts fake (`RISC0_DEV_MODE`) receipts when verifying, so the crates whose
+tests verify proofs enable ARM's `dev-mode` feature as a dev-dependency only.
 
 `2.0.0` tracks the ARM `2.0.0` release. RISC Zero stays at `3.1.0` and the
 public API of the workspace crates is unchanged. Both guest `ImageID`s were
