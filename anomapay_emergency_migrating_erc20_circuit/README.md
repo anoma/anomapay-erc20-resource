@@ -4,7 +4,7 @@
 cargo risczero build --manifest-path anomapay_emergency_migrating_erc20_circuit/methods/guest/Cargo.toml
 ```
 
-which reproduces the `ANOMAPAY_EMERGENCY_MIGRATING_ERC20_CIRCUIT_ID` committed in
+This command, run at the tag `v2.0.0`, reproduces the `ANOMAPAY_EMERGENCY_MIGRATING_ERC20_CIRCUIT_ID` committed in
 [`anomapay_emergency_migrating_erc20_library/src/lib.rs`](../anomapay_emergency_migrating_erc20_library/src/lib.rs):
 
 ```bash
@@ -18,8 +18,13 @@ The same value is also embedded as the committed guest binary at
 in this repo. See [`anomapay_erc20_circuit/README.md`](../anomapay_erc20_circuit/README.md) for why
 and when this `ImageID` can drift from a fresh build, and how to rotate it.
 
-The current build uses `anoma-rm-risc0` and `anoma-rm-risc0-gadgets`
-version `2.0.0`, with the guest dependencies from the cargo group update in #35
+The `2.1.0` release bumps `anoma-rm-risc0` / `anoma-rm-risc0-gadgets` to `2.1.0`
+and RISC Zero to `3.2.0` (`risc0-zkvm` `3.2.0`, `risc0-build` `3.0.8`). The
+resource logic is unchanged, so this `ImageID` was not rotated: building at HEAD
+gives a different `ImageID` from the committed one.
+
+The committed build is the `2.0.0` one. It uses `anoma-rm-risc0` and
+`anoma-rm-risc0-gadgets` version `2.0.0` and RISC Zero `3.1.0`, with the guest dependencies from the cargo group update in #35
 (`rand` stays on `0.9`). Those dependency updates are compiled into the guest,
 so this `ImageID` differs from the one built against the earlier lockfile.
 
